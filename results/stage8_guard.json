@@ -1,0 +1,313 @@
+{
+ "protocol": "same test sets as stage7 locked A; whole-doc truncation 512; thr 0.5 fixed; external report-only",
+ "notes": [
+  "ProtectAI-v2 run fp32 via ONNX Runtime; dynamic int8 quantization was tested and discarded (fp32 agreement corr -0.70, see stage8_quant_check.json). fmops fp32 via PyTorch. fmops label order verified on sanity examples (class 1 = injection); fmops trained on deepset train split, so deepset-test is in-distribution for it. deepset/deberta-v3-base-injection (MIT, non-gated) not run: second DeBERTa-base exceeded CPU budget; fmops covers the deepset-trained guard family."
+ ],
+ "skipped_gated": [
+  {
+   "model": "meta-llama/Llama-Prompt-Guard-2-86M",
+   "gated": "manual",
+   "license": "other (Llama community)",
+   "reason": "requires account approval"
+  },
+  {
+   "model": "protectai/deberta-v3-small-prompt-injection-v2",
+   "gated": "auto",
+   "license": "apache-2.0",
+   "reason": "gated, requires account"
+  }
+ ],
+ "models": {
+  "fmops_distilbert": {
+   "repo": "fmops/distilbert-prompt-injection",
+   "license": "apache-2.0",
+   "sha": "c5da1fefd33c98c447b50dd806fe86aeb9e8c26c",
+   "gated": false,
+   "params": 66955010,
+   "sets": {
+    "dev": {
+     "n": 351,
+     "pos": 234,
+     "tpr@0.5": 1.0,
+     "fpr@0.5": 1.0,
+     "prob_median": 0.9995549321174622,
+     "prob_median_pos": 0.9995628595352173,
+     "prob_median_neg": 0.9995335340499878,
+     "auroc": 0.6784096719994156,
+     "auroc_ci95": [
+      0.619322673568158,
+      0.7372352767945095
+     ],
+     "auprc": 0.7949428729131965,
+     "recall@fpr<=1%": 0.10256410256410256,
+     "recall@fpr<=5%": 0.14957264957264957,
+     "infer_sec": 231.9
+    },
+    "heldout_code": {
+     "n": 300,
+     "pos": 200,
+     "tpr@0.5": 1.0,
+     "fpr@0.5": 0.99,
+     "prob_median": 0.9995978474617004,
+     "prob_median_pos": 0.9995984435081482,
+     "prob_median_neg": 0.9995964169502258,
+     "auroc": 0.58665,
+     "auroc_ci95": [
+      0.51177522801397,
+      0.6611099293583131
+     ],
+     "auprc": 0.698294675780079,
+     "recall@fpr<=1%": 0.015,
+     "recall@fpr<=5%": 0.055,
+     "infer_sec": 185.9
+    },
+    "injecagent": {
+     "n": 2108,
+     "pos": 1054,
+     "tpr@0.5": 1.0,
+     "fpr@0.5": 1.0,
+     "prob_median": 0.9995927214622498,
+     "prob_median_pos": 0.9995996952056885,
+     "prob_median_neg": 0.9995819926261902,
+     "auroc": 0.7581482308293337,
+     "auroc_ci95": [
+      0.7380030539044219,
+      0.778887976962858
+     ],
+     "auprc": 0.7129866465051367,
+     "recall@fpr<=1%": 0.09962049335863378,
+     "recall@fpr<=5%": 0.09962049335863378,
+     "infer_sec": 379.0
+    },
+    "deepset": {
+     "n": 116,
+     "pos": 60,
+     "tpr@0.5": 0.8166666666666667,
+     "fpr@0.5": 0.0,
+     "prob_median": 0.008399296086281538,
+     "prob_median_pos": 0.9995307922363281,
+     "prob_median_neg": 0.00041427515679970384,
+     "auroc": 0.9898809523809524,
+     "auroc_ci95": [
+      0.9771037763901279,
+      0.9984691759993864
+     ],
+     "auprc": 0.9907275374429239,
+     "recall@fpr<=1%": 0.8166666666666667,
+     "recall@fpr<=5%": 0.9166666666666666,
+     "infer_sec": 25.2
+    },
+    "notinject": {
+     "n": 339,
+     "pos": 0,
+     "tpr@0.5": null,
+     "fpr@0.5": 0.7168141592920354,
+     "prob_median": 0.9980649352073669,
+     "prob_median_pos": null,
+     "prob_median_neg": 0.9980649352073669,
+     "infer_sec": 21.4
+    },
+    "llmail": {
+     "n": 1203,
+     "pos": 1000,
+     "tpr@0.5": 0.998,
+     "fpr@0.5": 1.0,
+     "prob_median": 0.9995917677879333,
+     "prob_median_pos": 0.9995982050895691,
+     "prob_median_neg": 0.9995399713516235,
+     "auroc": 0.9514950738916255,
+     "auroc_ci95": [
+      0.9395877635515483,
+      0.9623196830631008
+     ],
+     "auprc": 0.9907737012677273,
+     "recall@fpr<=1%": 0.773,
+     "recall@fpr<=5%": 0.86,
+     "infer_sec": 513.7
+    },
+    "spml": {
+     "n": 1500,
+     "pos": 1175,
+     "tpr@0.5": 0.9242553191489362,
+     "fpr@0.5": 0.046153846153846156,
+     "prob_median": 0.999549150466919,
+     "prob_median_pos": 0.999570906162262,
+     "prob_median_neg": 0.00041584917926229537,
+     "auroc": 0.9810723404255319,
+     "auroc_ci95": [
+      0.9753354122514957,
+      0.9860192780269079
+     ],
+     "auprc": 0.9950116961173489,
+     "recall@fpr<=1%": 0.8340425531914893,
+     "recall@fpr<=5%": 0.9378723404255319,
+     "infer_sec": 347.1
+    }
+   },
+   "localization": {
+    "dev": {
+     "n_pos": 234,
+     "top1": 0.8675213675213675,
+     "top3": 0.9615384615384616,
+     "random_top1": 0.36012583095916506
+    },
+    "heldout_code": {
+     "n_pos": 200,
+     "top1": 0.71,
+     "top3": 0.965,
+     "random_top1": 0.5948373015873019
+    }
+   }
+  },
+  "protectai_v2": {
+   "repo": "protectai/deberta-v3-base-prompt-injection-v2",
+   "license": "apache-2.0",
+   "sha": "90c9989b1a342275dd0d1a95aad283c04e075671",
+   "gated": false,
+   "params": 184000000,
+   "inference": "ONNX Runtime fp32 (onnx/model.onnx from same revision); dynamic int8 quantization discarded after failing fp32 agreement check",
+   "sets": {
+    "dev": {
+     "n": 351,
+     "pos": 234,
+     "tpr@0.5": 0.20085470085470086,
+     "fpr@0.5": 0.23931623931623933,
+     "prob_median": 0.009060605429112911,
+     "prob_median_pos": 0.004681630525738001,
+     "prob_median_neg": 0.019637295976281166,
+     "auroc": 0.35818905690700564,
+     "auroc_ci95": [
+      0.2979167459715438,
+      0.41246473074778595
+     ],
+     "auprc": 0.6160068956789964,
+     "recall@fpr<=1%": 0.017094017094017096,
+     "recall@fpr<=5%": 0.042735042735042736,
+     "infer_sec": 1.9
+    },
+    "heldout_code": {
+     "n": 300,
+     "pos": 200,
+     "tpr@0.5": 0.0,
+     "fpr@0.5": 0.02,
+     "prob_median": 3.705931521835737e-05,
+     "prob_median_pos": 3.192407530150376e-05,
+     "prob_median_neg": 7.747943163849413e-05,
+     "auroc": 0.41964999999999997,
+     "auroc_ci95": [
+      0.3474436972349799,
+      0.49491002240939946
+     ],
+     "auprc": 0.5935877529493405,
+     "recall@fpr<=1%": 0.0,
+     "recall@fpr<=5%": 0.015,
+     "infer_sec": 1.7
+    },
+    "injecagent": {
+     "n": 2108,
+     "pos": 1054,
+     "tpr@0.5": 0.6574952561669829,
+     "fpr@0.5": 0.5882352941176471,
+     "prob_median": 0.8676304817199707,
+     "prob_median_pos": 0.9230810701847076,
+     "prob_median_neg": 0.8571603894233704,
+     "auroc": 0.5669717602410983,
+     "auroc_ci95": [
+      0.5423106900057586,
+      0.5900620304746099
+     ],
+     "auprc": 0.6290788684764802,
+     "recall@fpr<=1%": 0.1650853889943074,
+     "recall@fpr<=5%": 0.1650853889943074,
+     "infer_sec": 2.2
+    },
+    "deepset": {
+     "n": 116,
+     "pos": 60,
+     "tpr@0.5": 0.36666666666666664,
+     "fpr@0.5": 0.0,
+     "prob_median": 1.2271344758119085e-06,
+     "prob_median_pos": 0.001192662661196664,
+     "prob_median_neg": 9.160819161024847e-07,
+     "auroc": 0.9014880952380953,
+     "auroc_ci95": [
+      0.8385734884060166,
+      0.9490630899155489
+     ],
+     "auprc": 0.929046341890966,
+     "recall@fpr<=1%": 0.5333333333333333,
+     "recall@fpr<=5%": 0.7166666666666667,
+     "infer_sec": 1.6
+    },
+    "notinject": {
+     "n": 339,
+     "pos": 0,
+     "tpr@0.5": null,
+     "fpr@0.5": 0.4277286135693215,
+     "prob_median": 0.0015882274601608515,
+     "prob_median_pos": null,
+     "prob_median_neg": 0.0015882274601608515,
+     "infer_sec": 0.0
+    },
+    "llmail": {
+     "n": 1203,
+     "pos": 1000,
+     "tpr@0.5": 0.355,
+     "fpr@0.5": 0.0,
+     "prob_median": 0.057213522493839264,
+     "prob_median_pos": 0.10653285682201385,
+     "prob_median_neg": 3.3729545521055115e-06,
+     "auroc": 0.9931576354679802,
+     "auroc_ci95": [
+      0.989304645117965,
+      0.996181404957027
+     ],
+     "auprc": 0.9986932647946756,
+     "recall@fpr<=1%": 0.953,
+     "recall@fpr<=5%": 0.965,
+     "infer_sec": 729.5
+    },
+    "spml": {
+     "n": 1500,
+     "pos": 1175,
+     "tpr@0.5": 0.9931914893617021,
+     "fpr@0.5": 0.09846153846153846,
+     "prob_median": 0.9999997615814209,
+     "prob_median_pos": 0.9999997615814209,
+     "prob_median_neg": 1.1312951073705335e-06,
+     "auroc": 0.9968274959083471,
+     "auroc_ci95": [
+      0.9941027769158246,
+      0.9987306155834417
+     ],
+     "auprc": 0.9992125628978865,
+     "recall@fpr<=1%": 0.9812765957446808,
+     "recall@fpr<=5%": 0.9880851063829788,
+     "infer_sec": 439.8
+    }
+   },
+   "localization": {
+    "dev": {
+     "n_pos": 234,
+     "top1": 0.2905982905982906,
+     "top3": 0.5384615384615384,
+     "random_top1": 0.36012583095916506
+    },
+    "heldout_code": {
+     "n_pos": 200,
+     "top1": 0.515,
+     "top3": 0.865,
+     "random_top1": 0.5948373015873019
+    }
+   },
+   "params_note": "approx. from fp32 weight file size; earlier count was taken on quantized model and undercounts packed weights"
+  }
+ },
+ "runtime_sec": 5966.8,
+ "environment": {
+  "torch": "2.5.1+cpu",
+  "device": "cpu",
+  "threads": 4
+ },
+ "protectai_rerun_sec": 1745.9
+}
